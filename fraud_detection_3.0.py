@@ -3,10 +3,10 @@ import pandas as pd
 import joblib
 import os
 
-# Set page configuration for a better look
+#  for a better look
 st.set_page_config(page_title="Fraud Detection App", page_icon="🚨", layout="centered")
 
-# Cache the model so it doesn't reload on every button click (makes it faster!)
+# Cache the model so it doesn't reload on every button click 
 @st.cache_resource
 def load_model():
     # Use os.path to always find the file relative to the script's folder
@@ -25,7 +25,7 @@ st.markdown("Please enter the transaction details below and click the **Predict*
 
 st.divider()
 
-# Use columns for a cleaner layout
+#  cleaner layout
 col1, col2 = st.columns(2)
 
 with col1:
@@ -43,7 +43,7 @@ st.divider()
 # Predict button centered 
 if st.button("Predict Fraud", use_container_width=True, type="primary"):
     
-    #  calculate the smarter clues behind the scenes!
+    #  calculate the smarter clues behind scenes
     calc_balanceDiffOrig = oldbalanceOrg - newbalanceOrig
     calc_balanceDiffDest = newbalanceDest - oldbalanceDest
     calc_amount_ratio = amount / (oldbalanceOrg + 0.001)
